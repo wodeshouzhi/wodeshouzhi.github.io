@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>連結 Google 帳號｜我的收支</title>
+<style>
+  body { margin:0; background:#FFF8E1; color:#5A4038; font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.8; }
+  .w { max-width:520px; margin:0 auto; padding:32px 20px; }
+  .c { background:#fff; border-radius:20px; padding:24px; }
+  .top { text-align:center; }
+  .top img { width:96px; height:96px; border-radius:50%; }
+  h1 { font-size:22px; margin:8px 0 12px; }
+  ul { padding-left:1.2em; }
+  .btn { display:block; text-align:center; background:#F2B630; color:#fff; text-decoration:none; font-weight:bold; padding:14px; border-radius:999px; font-size:17px; margin-top:20px; }
+  .small { font-size:13px; color:#A08A80; }
+  .err { color:#D9534F; }
+  a { color:#C98A00; }
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <div class="top"><img src="logo.png" alt=""><h1>🔗 連結你的 Google 帳號</h1></div>
+  <div id="ok" style="display:none">
+    <p>按下面的按鈕，用你的 Google 帳號登入，按「<b>允許</b>」就完成了。</p>
+    <ul>
+      <li>帳本會建立在<b>你自己的 Google 雲端硬碟</b>，檔名「我的收支」。</li>
+      <li>「我的收支」只能存取它自己建立的這一份帳本，<b>碰不到你的其他檔案</b>。</li>
+      <li>隨時可以在 LINE 傳「解除綁定」，或到 Google 帳戶收回權限。</li>
+    </ul>
+    <a class="btn" id="go" href="#">用 Google 帳號登入</a>
+    <p class="small">如果出現「Google 尚未驗證這個應用程式」，按「進階」→「前往我的收支」即可。</p>
+  </div>
+  <p id="bad" class="err" style="display:none">連結不完整或已失效。請回到 LINE，隨便傳一句話，再按一次「用 Google 帳號建立帳本」。</p>
+  <p class="small"><a href="privacy.html">隱私權政策</a></p>
+</div></div>
+<script>
+  var u = '';
+  try { u = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (u.indexOf('https://accounts.google.com/o/oauth2/') === 0) {
+    document.getElementById('go').href = u;
+    document.getElementById('ok').style.display = 'block';
+  } else {
+    document.getElementById('bad').style.display = 'block';
+  }
+</script>
+</body>
+</html>

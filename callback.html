@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>建立帳本｜我的收支</title>
+<style>
+  body { margin:0; background:#FFF8E1; color:#5A4038; font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; line-height:1.8; }
+  .w { max-width:520px; margin:0 auto; padding:32px 20px; }
+  .c { background:#fff; border-radius:20px; padding:24px; text-align:center; }
+  .c img { width:96px; height:96px; border-radius:50%; }
+  h1 { font-size:22px; margin:8px 0 8px; }
+  .btn { display:inline-block; background:#F2B630; color:#fff; text-decoration:none; font-weight:bold; padding:12px 32px; border-radius:999px; font-size:17px; margin-top:16px; }
+  .small { font-size:13px; color:#A08A80; }
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <img src="logo.png" alt="">
+  <h1 id="t">⏳ 正在建立你的帳本…</h1>
+  <p id="m">請稍等幾秒，不要關掉這個頁面。</p>
+  <a class="btn" id="back" href="https://line.me/R/" style="display:none">回到 LINE</a>
+</div></div>
+<script>
+  // 把 Google 給的一次性授權碼交給「我的收支」Bot；完成後 Bot 會在 LINE 傳訊息通知你
+  var BOT = 'https://script.google.com/macros/s/AKfycbxhd_uUfYQAa1UckZNgzQgBUyDhQd-M854D9y0WokwXjBQrIDRvztSQKICmOtnBfKFL/exec?a=oauth';
+  var q = new URLSearchParams(location.search);
+  var data = { state: q.get('state') || '', code: q.get('code') || '', error: q.get('error') || '' };
+  history.replaceState(null, '', location.pathname);   // 不讓授權碼留在網址列
+  var t = document.getElementById('t'), m = document.getElementById('m'), back = document.getElementById('back');
+  function done(title, msg) { t.textContent = title; m.textContent = msg; back.style.display = 'inline-block'; }
+  if (!data.state) {
+    done('連結不完整', '請回到 LINE 重新按一次「用 Google 帳號建立帳本」。');
+  } else if (data.error) {
+    fetch(BOT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }).catch(function () {});
+    done('沒有完成授權', '你取消了登入。想使用的話，回到 LINE 再按一次按鈕就可以了。');
+  } else {
+    fetch(BOT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) })
+      .then(function () { done('🎉 完成了！', '回到 LINE，會收到「✅ 帳本建立完成」的訊息，就可以開始記帳囉～'); })
+      .catch(function () { done('🎉 應該完成了', '回到 LINE 看看有沒有收到「✅ 帳本建立完成」。沒有的話，再按一次按鈕試試。'); });
+  }
+</script>
+</body>
+</html>
